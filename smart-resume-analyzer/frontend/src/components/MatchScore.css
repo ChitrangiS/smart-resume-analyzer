@@ -13,8 +13,7 @@
 .ats-card__title {
   font-size: 0.8rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
   color: var(--text-secondary);
 }
 .ats-card__badge {
@@ -44,3 +43,5 @@
   border-radius: 2px;
   animation: fillBar 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.3s;
 }
+
+.ats-card__note { font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; margin: 4px 0 18px; }

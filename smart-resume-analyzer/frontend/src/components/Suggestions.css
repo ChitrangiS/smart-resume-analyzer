@@ -61,7 +61,6 @@
   padding: 2px 8px;
   border-radius: 4px;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .suggestion-item__category {
   font-size: 0.75rem;

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { fetchHistory, deleteAnalysis } from "../utils/api";
+import { fetchHistory, deleteAnalysis, getErrorMessage } from "../utils/api";
 import "./HistoryPage.css";
 
 function scoreColor(score) {
@@ -21,7 +21,7 @@ export default function HistoryPage() {
     fetchHistory()
       .then(r => { setItems(r.data.data); setLoading(false); })
       .catch(err => {
-        setError(err.response?.data?.message || "Could not load history. Is the backend running?");
+        setError(getErrorMessage(err, "Could not load history."));
         setLoading(false);
       });
   };
@@ -33,11 +33,12 @@ export default function HistoryPage() {
     e.stopPropagation();
     if (!window.confirm("Delete this analysis?")) return;
     setDeleting(id);
+    setError("");
     try {
       await deleteAnalysis(id);
       setItems(prev => prev.filter(i => i._id !== id));
-    } catch {
-      alert("Delete failed.");
+    } catch (err) {
+      setError(getErrorMessage(err, "Delete failed."));
     } finally {
       setDeleting(null);
     }
@@ -56,7 +57,7 @@ export default function HistoryPage() {
         <div className="history-header">
           <div>
             <h1 className="history-title">Analysis History</h1>
-            <p className="history-sub">{items.length} resume{items.length !== 1 ? "s" : ""} analyzed</p>
+            <p className="history-sub">{items.length} saved {items.length === 1 ? "analysis" : "analyses"} (latest 20 shown)</p>
           </div>
           <Link to="/" className="history-new-btn">+ New Analysis</Link>
         </div>
@@ -65,7 +66,6 @@ export default function HistoryPage() {
 
         {items.length === 0 && !error ? (
           <div className="history-empty">
-            <div className="history-empty__icon">📂</div>
             <p>No analyses yet.</p>
             <Link to="/" className="history-empty__link">Upload your first resume →</Link>
           </div>
@@ -80,7 +80,7 @@ export default function HistoryPage() {
               >
                 <div className="history-card__top">
                   <div className="history-card__file">
-                    <span className="history-card__icon">{item.fileType === "pdf" ? "📄" : "📝"}</span>
+                    <span className="history-card__icon">{(item.fileType || "").toUpperCase()}</span>
                     <div>
                       <div className="history-card__name">{item.originalName}</div>
                       <div className="history-card__date">
@@ -89,6 +89,8 @@ export default function HistoryPage() {
                     </div>
                   </div>
                   <button
+                    type="button"
+                    aria-label="Delete analysis"
                     className={`history-card__delete ${deleting === item._id ? "deleting" : ""}`}
                     onClick={e => handleDelete(item._id, e)}
                     title="Delete"
@@ -98,18 +100,18 @@ export default function HistoryPage() {
                 </div>
 
                 <div className="history-card__score-row">
-                  <div className="history-card__score" style={{ color: scoreColor(item.atsScore) }}>
-                    {item.atsScore}
+                  <div className="history-card__score" style={{ color: scoreColor(item.matchScore) }}>
+                    {item.matchScore}
                     <span className="history-card__pct">%</span>
                   </div>
                   <div className="history-card__score-bar-wrap">
-                    <div className="history-card__score-label">ATS Score</div>
+                    <div className="history-card__score-label">Role match</div>
                     <div className="history-card__score-bar">
                       <div
                         className="history-card__score-fill"
                         style={{
-                          "--target-width": `${item.atsScore}%`,
-                          background: scoreColor(item.atsScore),
+                          "--target-width": `${item.matchScore}%`,
+                          background: scoreColor(item.matchScore),
                         }}
                       />
                     </div>
@@ -121,6 +123,9 @@ export default function HistoryPage() {
                   <div className="history-card__pills">
                     <span className="hpill found">{item.foundSkills?.length} found</span>
                     <span className="hpill missing">{item.missingSkills?.length} missing</span>
+                    {item.jobMatch?.provided && item.jobMatch.score !== null && item.jobMatch.score !== undefined && (
+                      <span className="hpill job">JD {item.jobMatch.score}%</span>
+                    )}
                   </div>
                 </div>
               </Link>

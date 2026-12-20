@@ -1,7 +1,7 @@
 {
   "name": "smart-resume-analyzer",
   "version": "1.0.0",
-  "description": "Full-stack Smart Resume Analyzer with ATS scoring, skill extraction, and suggestions",
+  "description": "Full-stack resume analyzer: skill extraction, role and job-description matching, and AI feedback",
   "private": true,
   "scripts": {
     "install:all": "npm run install:backend && npm run install:frontend",
@@ -11,7 +11,9 @@
     "start:frontend": "cd frontend && npm start",
     "dev:backend": "cd backend && npm run dev",
     "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run start:frontend\""
+    "dev": "concurrently \"npm run dev:backend\" \"npm run start:frontend\"",
+    "test": "cd backend && npm test",
+    "build": "cd frontend && npm run build"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

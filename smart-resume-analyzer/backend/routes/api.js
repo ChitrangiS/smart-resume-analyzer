@@ -1,18 +1,14 @@
 const express = require("express");
-const router = express.Router();
 const upload = require("../middleware/upload");
-const {
-  uploadAndAnalyze,
-  getAnalysis,
-  getHistory,
-  getRoles,
-  deleteAnalysis,
-} = require("../controllers/resumeController");
+const requireDb = require("../middleware/requireDb");
+const c = require("../controllers/resumeController");
 
-router.get("/roles", getRoles);
-router.post("/resume/upload", upload.single("resume"), uploadAndAnalyze);
-router.get("/resume/history", getHistory);
-router.get("/resume/:id", getAnalysis);
-router.delete("/resume/:id", deleteAnalysis);
+const router = express.Router();
+
+router.get("/roles", c.getRoles);
+router.post("/resume/upload", requireDb, upload.single("resume"), c.uploadAndAnalyze);
+router.get("/resume/history", requireDb, c.getHistory);
+router.get("/resume/:id", requireDb, c.getAnalysis);
+router.delete("/resume/:id", requireDb, c.deleteAnalysis);
 
 module.exports = router;

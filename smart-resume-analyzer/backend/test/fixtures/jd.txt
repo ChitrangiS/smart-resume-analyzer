@@ -1,0 +1,9 @@
+Backend Engineer (Node.js)
+We are looking for a Backend Engineer to build scalable services.
+Requirements:
+- Strong experience with Node.js, Express and REST API design
+- Experience with PostgreSQL or MongoDB, and Redis caching
+- Docker and Kubernetes in production; AWS experience
+- Familiarity with Kafka, GraphQL and microservices
+- CI/CD pipelines, Git, and strong communication skills
+Nice to have: Terraform, Go

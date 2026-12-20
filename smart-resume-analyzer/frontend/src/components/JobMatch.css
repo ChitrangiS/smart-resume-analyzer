@@ -1,0 +1,9 @@
+.jobmatch { display: flex; flex-direction: column; gap: 18px; }
+.jobmatch__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.jobmatch__score { display: flex; flex-direction: column; align-items: flex-end; }
+.jobmatch__pct { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--accent); }
+.jobmatch__formula { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+.jobmatch__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.jobmatch__label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px; }
+.jobmatch__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .jobmatch__cols { grid-template-columns: 1fr; } .jobmatch__score { align-items: flex-start; } }

@@ -10,16 +10,16 @@ const PRIORITY_CONFIG = {
 export default function Suggestions({ suggestions }) {
   const [filter, setFilter] = useState("all");
 
+  // Rule-based checks (no AI): missing sections, length, metrics, action verbs.
   const filtered = filter === "all" ? suggestions : suggestions.filter(s => s.priority === filter);
   const counts = { high: 0, medium: 0, low: 0 };
-  suggestions.forEach(s => counts[s.priority]++);
+  suggestions.forEach(s => { if (counts[s.priority] !== undefined) counts[s.priority]++; });
 
   return (
     <div className="suggestions">
       <div className="suggestions__header">
         <h3 className="suggestions__title">
-          <span className="suggestions__title-icon">💡</span>
-          Improvement Suggestions
+          Resume checklist
         </h3>
         <div className="suggestions__filters">
           {["all", "high", "medium", "low"].map(f => (
@@ -39,7 +39,7 @@ export default function Suggestions({ suggestions }) {
           <p className="suggestions__empty">No suggestions in this category.</p>
         ) : (
           filtered.map((s, i) => {
-            const cfg = PRIORITY_CONFIG[s.priority];
+            const cfg = PRIORITY_CONFIG[s.priority] || PRIORITY_CONFIG.low;
             return (
               <div
                 key={i}

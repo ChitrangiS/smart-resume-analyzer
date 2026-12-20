@@ -1,19 +1,7 @@
 import React from "react";
 import "./ResumeStats.css";
 
-const SECTION_ICONS = {
-  summary: "📝",
-  experience: "💼",
-  education: "🎓",
-  skills: "⚙️",
-  projects: "🚀",
-  certifications: "🏅",
-  achievements: "🏆",
-};
-
 export default function ResumeStats({ wordCount, characterCount, sections, wordFrequency, originalName, fileType }) {
-  const detectedSections = Object.entries(sections || {}).filter(([, v]) => v);
-  const missingSections = Object.entries(sections || {}).filter(([, v]) => !v);
   const topWords = (wordFrequency || []).slice(0, 10);
 
   return (
@@ -31,13 +19,12 @@ export default function ResumeStats({ wordCount, characterCount, sections, wordF
 
       {/* Sections */}
       <div className="stat-card span-2">
-        <div className="stat-card__label">Resume Sections</div>
+        <div className="stat-card__label">Sections detected</div>
         <div className="sections-grid">
           {Object.entries(sections || {}).map(([key, present]) => (
             <div key={key} className={`section-chip ${present ? "present" : "absent"}`}>
-              <span>{SECTION_ICONS[key]}</span>
               <span className="section-chip__name">{key.charAt(0).toUpperCase() + key.slice(1)}</span>
-              <span className="section-chip__status">{present ? "✓" : "✗"}</span>
+              <span className="section-chip__status" aria-label={present ? "found" : "not found"}>{present ? "✓" : "✗"}</span>
             </div>
           ))}
         </div>
@@ -45,7 +32,7 @@ export default function ResumeStats({ wordCount, characterCount, sections, wordF
 
       {/* Top keywords */}
       <div className="stat-card span-full">
-        <div className="stat-card__label">Top Keywords in Resume</div>
+        <div className="stat-card__label">Most used words</div>
         <div className="keyword-bars">
           {topWords.map((item, i) => {
             const maxCount = topWords[0]?.count || 1;

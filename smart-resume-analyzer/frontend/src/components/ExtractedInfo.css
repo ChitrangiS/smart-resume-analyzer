@@ -1,0 +1,8 @@
+.extracted { display: flex; flex-direction: column; gap: 20px; }
+.extracted__h { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 10px; }
+.extracted__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.extracted__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.extracted__list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.extracted__list li { font-size: 0.86rem; line-height: 1.5; color: var(--text); padding-left: 14px; border-left: 2px solid var(--border-light); overflow-wrap: anywhere; }
+.extracted__empty { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; }
+@media (max-width: 760px) { .extracted__cols { grid-template-columns: 1fr; } }

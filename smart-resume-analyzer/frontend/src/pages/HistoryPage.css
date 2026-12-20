@@ -108,7 +108,7 @@
 }
 .history-card__pct { font-size: 1rem; font-weight: 600; opacity: 0.7; }
 .history-card__score-bar-wrap { flex: 1; }
-.history-card__score-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
+.history-card__score-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); margin-bottom: 5px; letter-spacing: 0; }
 .history-card__score-bar { height: 5px; background: var(--bg-3); border-radius: 3px; overflow: hidden; }
 .history-card__score-fill {
   height: 100%; width: 0; border-radius: 3px;
@@ -129,3 +129,6 @@
 }
 .hpill.found { background: var(--accent-dim); color: var(--accent); }
 .hpill.missing { background: var(--red-dim); color: var(--red); }
+
+.hpill.job { background: var(--purple-dim); color: var(--purple); border-color: rgba(167,139,250,0.3); }
+.history-card__icon { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); border: 1px solid var(--accent-border); border-radius: 6px; padding: 4px 6px; }
