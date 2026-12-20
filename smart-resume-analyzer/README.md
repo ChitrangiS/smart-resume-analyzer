@@ -1,4 +1,4 @@
-# 🧠 ResumeIQ – Smart Resume Analyzer
+#  ResumeIQ – Smart Resume Analyzer
 
 A full-stack AI-powered resume analyzer that gives you an **ATS compatibility score**, extracts skills, identifies gaps, and provides prioritized suggestions to improve your resume.
 
@@ -104,15 +104,15 @@ Open **http://localhost:3000** in your browser.
 
 ---
 
-## ✨ Features
+##  Features
 
-### 📤 Upload Page
+###  Upload Page
 - Drag-and-drop or click-to-browse file upload
 - Supports **PDF**, **DOCX**, **DOC**, **TXT**
 - Max file size: **5MB**
 - Select from **6 job roles**
 
-### 📊 Result Dashboard
+###  Result Dashboard
 - **ATS Score** — weighted gauge (core 60%, advanced 30%, soft 10%)
 - **Score Breakdown** — per-category progress bars
 - **Skill Coverage** — found vs total skills for role
@@ -131,7 +131,7 @@ Open **http://localhost:3000** in your browser.
 
 ---
 
-## 🎯 Supported Job Roles
+##  Supported Job Roles
 
 | Role | Core Skills | Advanced | Soft |
 |------|------------|---------|------|
